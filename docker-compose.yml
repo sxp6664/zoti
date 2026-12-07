@@ -32,8 +32,11 @@ services:
     ports: ["8000:8000"]
 
   frontend:
-    build: ./frontend
-    environment:
-      VITE_API_URL: "http://localhost:8000"
+    build:
+      context: ./frontend
+      args:
+        # Build-time value (Vite bakes it into the bundle). For a deployed server:
+        #   VITE_API_URL=http://<server-ip>:8000 docker compose build --no-cache frontend
+        VITE_API_URL: "${VITE_API_URL:-http://localhost:8000}"
     ports: ["5173:80"]
     depends_on: ["backend"]
